@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>درع العراق الرقمي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Tajawal:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --void:#05080F;
+  --panel:#0A1628;
+  --panel-2:#0E1E36;
+  --cyan:#00D9FF;
+  --cyan-dim:rgba(0,217,255,.12);
+  --steel:#1B4965;
+  --text:#E8EEF4;
+  --text-dim:#8FA3B8;
+  --red:#FF4757;
+  --green:#2ED573;
+  --amber:#FFB454;
+  --line:rgba(0,217,255,.14);
+  --font-display:'Tajawal',sans-serif;
+  --font-body:'IBM Plex Sans Arabic',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--void);
+  color:var(--text);
+  font-family:var(--font-body);
+  min-height:100vh;
+  overflow-x:hidden;
+  position:relative;
+}
+body::before{
+  content:'';
+  position:fixed; inset:0;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size:48px 48px;
+  opacity:.25;
+  pointer-events:none;
+  z-index:0;
+  mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, black 0%, transparent 70%);
+}
+::selection{background:var(--cyan); color:var(--void);}
+*:focus-visible{outline:2px solid var(--cyan); outline-offset:2px; border-radius:4px;}
+::-webkit-scrollbar{width:8px;}
+::-webkit-scrollbar-track{background:var(--void);}
+::-webkit-scrollbar-thumb{background:var(--steel); border-radius:4px;}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.01ms !important; transition-duration:.01ms !important;}
+}
+
+.wrap{position:relative; z-index:1; max-width:1320px; margin:0 auto; padding:0 28px;}
+
+/* ============ TOP BAR ============ */
+.topbar{
+  position:sticky; top:0; z-index:50;
+  background:rgba(5,8,15,.85);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:1320px; margin:0 auto; padding:16px 28px;
+  display:flex; align-items:center; justify-content:space-between; gap:24px;
+}
+.brand{display:flex; align-items:center; gap:12px;}
+.brand-mark{
+  width:38px; height:38px; flex-shrink:0;
+  position:relative;
+}
+.brand-mark svg{width:100%; height:100%;}
+.brand-text{display:flex; flex-direction:column; line-height:1.15;}
+.brand-text b{font-family:var(--font-display); font-weight:900; font-size:17px; letter-spacing:.2px;}
+.brand-text span{font-family:var(--font-mono); font-size:10px; color:var(--cyan); letter-spacing:1.5px;}
+.nav{display:flex; gap:6px; align-items:center;}
+.nav a{
+  color:var(--text-dim); text-decoration:none; font-size:14px; font-weight:500;
+  padding:9px 16px; border-radius:8px; transition:.2s; position:relative;
+}
+.nav a:hover{color:var(--text); background:var(--panel-2);}
+.status-pill{
+  display:flex; align-items:center; gap:8px;
+  font-family:var(--font-mono); font-size:11px; color:var(--green);
+  background:rgba(46,213,115,.08); border:1px solid rgba(46,213,115,.25);
+  padding:7px 13px; border-radius:20px;
+}
+.status-dot{width:6px; height:6px; border-radius:50%; background:var(--green); box-shadow:0 0 8px var(--green); animation:pulse-dot 2s infinite;}
+@keyframes pulse-dot{0%,100%{opacity:1;}50%{opacity:.4;}}
+
+/* ============ HERO ============ */
+.hero{
+  padding:72px 0 56px;
+  display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:center;
+}
+.eyebrow{
+  font-family:var(--font-mono); font-size:11.5px; color:var(--cyan);
+  letter-spacing:2px; display:flex; align-items:center; gap:10px; margin-bottom:22px;
+}
+.eyebrow::before{content:''; width:24px; height:1px; background:var(--cyan);}
+.hero h1{
+  font-family:var(--font-display); font-weight:900; font-size:50px; line-height:1.18;
+  margin-bottom:20px;
+}
+.hero h1 .accent{color:var(--cyan); position:relative;}
+.hero p.lead{
+  font-size:16.5px; color:var(--text-dim); line-height:1.85; max-width:540px; margin-bottom:32px;
+}
+.hero-ctas{display:flex; gap:14px; flex-wrap:wrap;}
+.btn{
+  font-family:var(--font-body); font-weight:600; font-size:14.5px;
+  padding:14px 26px; border-radius:10px; border:none; cursor:pointer;
+  display:inline-flex; align-items:center; gap:10px; transition:.25s; text-decoration:none;
+}
+.btn-primary{background:var(--cyan); color:var(--void);}
+.btn-primary:hover{box-shadow:0 0 28px rgba(0,217,255,.45); transform:translateY(-1px);}
+.btn-ghost{background:transparent; color:var(--text); border:1px solid var(--line);}
+.btn-ghost:hover{border-color:var(--cyan); background:var(--cyan-dim);}
+
+/* ---- RADAR (signature element) ---- */
+.radar-card{
+  position:relative; background:var(--panel);
+  border:1px solid var(--line); border-radius:20px;
+  padding:26px; aspect-ratio:1/1; max-width:460px; margin:0 auto;
+  overflow:hidden;
+}
+.radar-card::after{
+  content:''; position:absolute; inset:0; border-radius:20px;
+  box-shadow:inset 0 0 60px rgba(0,217,255,.06); pointer-events:none;
+}
+.radar-head{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px; position:relative; z-index:2;}
+.radar-head b{font-family:var(--font-display); font-size:14px; font-weight:700;}
+.radar-head span{font-family:var(--font-mono); font-size:10px; color:var(--text-dim);}
+.radar-stage{position:relative; width:100%; height:calc(100% - 50px);}
+.radar-rings{position:absolute; inset:0;}
+.radar-rings svg{width:100%; height:100%;}
+.radar-sweep{
+  position:absolute; top:50%; left:50%; width:50%; height:1px;
+  transform-origin:0% 50%;
+  background:linear-gradient(90deg, transparent, var(--cyan));
+  animation:sweep 4s linear infinite;
+  filter:drop-shadow(0 0 6px var(--cyan));
+}
+@keyframes sweep{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+.radar-sweep-fill{
+  position:absolute; top:50%; left:50%; width:50%; height:50%;
+  transform-origin:0% 0%;
+  background:conic-gradient(from 0deg, rgba(0,217,255,.22), transparent 28%);
+  animation:sweep 4s linear infinite;
+  border-radius:0 100% 0 0;
+}
+.blip{
+  position:absolute; width:8px; height:8px; border-radius:50%;
+  background:var(--red); box-shadow:0 0 10px var(--red);
+  animation:blip-pulse 2.4s ease-in-out infinite;
+}
+.blip.b2{background:var(--amber); box-shadow:0 0 10px var(--amber);}
+.blip.b3{background:var(--cyan); box-shadow:0 0 10px var(--cyan);}
+@keyframes blip-pulse{0%,100%{opacity:.35; transform:scale(.85);}50%{opacity:1; transform:scale(1.25);}}
+.blip-label{
+  position:absolute; font-family:var(--font-mono); font-size:9px; color:var(--text-dim);
+  white-space:nowrap; transform:translateY(-16px);
+}
+.radar-foot{
+  display:flex; justify-content:space-between; margin-top:10px; position:relative; z-index:2;
+}
+.radar-foot div{font-family:var(--font-mono); font-size:10px; color:var(--text-dim);}
+.radar-foot b{color:var(--text); display:block; font-size:15px; font-family:var(--font-mono); font-weight:600;}
+
+/* ============ SECTION SHELL ============ */
+section{padding:64px 0;}
+.section-head{margin-bottom:36px; display:flex; flex-direction:column; gap:10px;}
+.section-head .eyebrow{margin-bottom:0;}
+.section-head h2{font-family:var(--font-display); font-weight:800; font-size:30px;}
+.section-head p{color:var(--text-dim); font-size:14.5px; max-width:620px; line-height:1.7;}
+
+/* ============ STAT CARDS ============ */
+.stats-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-bottom:22px;}
+.stat-card{
+  background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:22px;
+  position:relative; overflow:hidden; transition:.25s;
+}
+.stat-card:hover{border-color:rgba(0,217,255,.4); transform:translateY(-2px);}
+.stat-top{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:18px;}
+.stat-icon{width:34px; height:34px; border-radius:9px; background:var(--cyan-dim); display:flex; align-items:center; justify-content:center; color:var(--cyan);}
+.stat-trend{font-family:var(--font-mono); font-size:11px; padding:3px 8px; border-radius:6px;}
+.trend-up{color:var(--red); background:rgba(255,71,87,.1);}
+.trend-down{color:var(--green); background:rgba(46,213,115,.1);}
+.stat-num{font-family:var(--font-mono); font-size:32px; font-weight:600; line-height:1; margin-bottom:6px; direction:ltr; text-align:right;}
+.stat-label{font-size:13px; color:var(--text-dim);}
+
+.dash-row{display:grid; grid-template-columns:1.4fr 1fr; gap:18px;}
+.panel{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:24px;}
+.panel-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;}
+.panel-head h3{font-family:var(--font-display); font-size:16px; font-weight:700;}
+.panel-head span{font-family:var(--font-mono); font-size:10.5px; color:var(--text-dim);}
+
+/* bar chart (governorates) */
+.bar-row{display:flex; align-items:center; gap:12px; margin-bottom:14px;}
+.bar-row .g-name{width:74px; font-size:12.5px; color:var(--text-dim); flex-shrink:0;}
+.bar-track{flex:1; height:9px; background:var(--panel-2); border-radius:5px; overflow:hidden;}
+.bar-fill{height:100%; border-radius:5px; background:linear-gradient(90deg, var(--steel), var(--cyan)); width:0%; transition:width 1.2s cubic-bezier(.16,1,.3,1);}
+.bar-row .g-val{width:38px; text-align:left; font-family:var(--font-mono); font-size:12px; color:var(--text-dim); direction:ltr;}
+
+/* threat list */
+.threat-item{display:flex; align-items:center; gap:12px; padding:11px 0; border-bottom:1px solid var(--line);}
+.threat-item:last-child{border-bottom:none;}
+.threat-dot{width:8px; height:8px; border-radius:50%; flex-shrink:0;}
+.threat-item .ti-name{flex:1; font-size:13.5px;}
+.threat-item .ti-pct{font-family:var(--font-mono); font-size:13px; color:var(--text-dim);}
+
+.disclaimer-strip{
+  display:flex; align-items:flex-start; gap:10px; margin-top:18px;
+  background:rgba(255,180,84,.07); border:1px solid rgba(255,180,84,.25);
+  border-radius:10px; padding:13px 16px; font-size:12.5px; color:var(--amber); line-height:1.7;
+}
+.disclaimer-strip svg{flex-shrink:0; margin-top:2px;}
+
+/* ============ LINK SCANNER ============ */
+.scanner-shell{background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:32px; }
+.scan-input-row{display:flex; gap:12px; margin-bottom:6px;}
+.scan-input-row input{
+  flex:1; background:var(--void); border:1.5px solid var(--steel); border-radius:10px;
+  padding:15px 18px; color:var(--text); font-family:var(--font-mono); font-size:14px; direction:ltr; text-align:right;
+  transition:.2s;
+}
+.scan-input-row input::placeholder{color:var(--text-dim); font-family:var(--font-body);}
+.scan-input-row input:focus{outline:none; border-color:var(--cyan); box-shadow:0 0 0 3px var(--cyan-dim);}
+.scan-input-row button{
+  background:var(--cyan); color:var(--void); border:none; border-radius:10px; padding:0 28px;
+  font-family:var(--font-body); font-weight:700; font-size:14px; cursor:pointer; transition:.2s; white-space:nowrap;
+}
+.scan-input-row button:hover{box-shadow:0 0 24px rgba(0,217,255,.4);}
+.scan-input-row button:disabled{opacity:.5; cursor:not-allowed;}
+.scan-hint{font-size:11.5px; color:var(--text-dim); margin-bottom:24px;}
+
+.scan-result{display:none; margin-top:8px;}
+.scan-result.show{display:block; animation:fadeUp .4s ease;}
+@keyframes fadeUp{from{opacity:0; transform:translateY(10px);}to{opacity:1; transform:translateY(0);}}
+
+.verdict-bar{
+  display:flex; align-items:center; gap:18px; padding:20px 22px; border-radius:12px; margin-bottom:20px;
+  border:1.5px solid;
+}
+.verdict-safe{background:rgba(46,213,115,.08); border-color:rgba(46,213,115,.35);}
+.verdict-caution{background:rgba(255,180,84,.08); border-color:rgba(255,180,84,.35);}
+.verdict-danger{background:rgba(255,71,87,.08); border-color:rgba(255,71,87,.4);}
+.verdict-icon{width:46px; height:46px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+.verdict-safe .verdict-icon{background:rgba(46,213,115,.15); color:var(--green);}
+.verdict-caution .verdict-icon{background:rgba(255,180,84,.15); color:var(--amber);}
+.verdict-danger .verdict-icon{background:rgba(255,71,87,.15); color:var(--red);}
+.verdict-text b{font-family:var(--font-display); font-size:17px; display:block; margin-bottom:3px;}
+.verdict-text span{font-size:12.5px; color:var(--text-dim);}
+.verdict-score{margin-right:auto; text-align:left; direction:ltr;}
+.verdict-score b{font-family:var(--font-mono); font-size:26px; display:block;}
+.verdict-score span{font-family:var(--font-mono); font-size:10px; color:var(--text-dim);}
+
+.checks-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:10px;}
+.check-item{
+  display:flex; align-items:flex-start; gap:10px; padding:13px 15px; border-radius:10px;
+  background:var(--panel-2); border:1px solid var(--line);
+}
+.check-item .ci-icon{width:20px; height:20px; flex-shrink:0; margin-top:1px;}
+.check-item.pass .ci-icon{color:var(--green);}
+.check-item.warn .ci-icon{color:var(--amber);}
+.check-item.fail .ci-icon{color:var(--red);}
+.check-item .ci-text b{display:block; font-size:13px; margin-bottom:2px;}
+.check-item .ci-text span{font-size:11.5px; color:var(--text-dim); line-height:1.6;}
+
+.scan-disclaimer{
+  margin-top:20px; font-size:12px; color:var(--text-dim); line-height:1.8;
+  border-top:1px solid var(--line); padding-top:16px;
+}
+
+/* ============ REPORT SECTION ============ */
+.report-grid{display:grid; grid-template-columns:.85fr 1.15fr; gap:32px;}
+.report-types{display:flex; flex-direction:column; gap:10px;}
+.rtype{
+  display:flex; align-items:center; gap:14px; padding:16px 18px; border-radius:12px;
+  border:1.5px solid var(--line); background:var(--panel); cursor:pointer; transition:.2s; text-align:right;
+}
+.rtype:hover{border-color:var(--steel);}
+.rtype.active{border-color:var(--cyan); background:var(--cyan-dim);}
+.rtype-icon{width:38px; height:38px; border-radius:9px; background:var(--panel-2); display:flex; align-items:center; justify-content:center; color:var(--cyan); flex-shrink:0;}
+.rtype b{display:block; font-size:14px; margin-bottom:2px;}
+.rtype span{font-size:11.5px; color:var(--text-dim);}
+
+.report-form{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:26px;}
+.field{margin-bottom:18px;}
+.field label{display:block; font-size:13px; color:var(--text-dim); margin-bottom:8px;}
+.field input, .field textarea, .field select{
+  width:100%; background:var(--void); border:1.5px solid var(--steel); border-radius:9px;
+  padding:12px 15px; color:var(--text); font-family:var(--font-body); font-size:13.5px; transition:.2s;
+}
+.field textarea{resize:vertical; min-height:90px; font-family:var(--font-body);}
+.field input:focus, .field textarea:focus, .field select:focus{outline:none; border-color:var(--cyan); box-shadow:0 0 0 3px var(--cyan-dim);}
+.field-row{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+.anon-toggle{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  background:var(--panel-2); border-radius:9px; padding:13px 16px; margin-bottom:18px;
+}
+.anon-toggle .at-text b{font-size:13px; display:block; margin-bottom:2px;}
+.anon-toggle .at-text span{font-size:11.5px; color:var(--text-dim);}
+.switch{position:relative; width:44px; height:24px; flex-shrink:0;}
+.switch input{opacity:0; width:0; height:0;}
+.slider{position:absolute; cursor:pointer; inset:0; background:var(--steel); border-radius:24px; transition:.25s;}
+.slider::before{content:''; position:absolute; width:18px; height:18px; right:3px; bottom:3px; background:var(--text); border-radius:50%; transition:.25s;}
+.switch input:checked + .slider{background:var(--cyan);}
+.switch input:checked + .slider::before{transform:translateX(-20px); background:var(--void);}
+
+.submit-row{display:flex; gap:12px; align-items:center;}
+.report-success{
+  display:none; align-items:center; gap:14px; background:rgba(46,213,115,.08);
+  border:1.5px solid rgba(46,213,115,.35); border-radius:12px; padding:18px 20px; margin-top:16px;
+}
+.report-success.show{display:flex; animation:fadeUp .4s ease;}
+.report-success .ref{font-family:var(--font-mono); color:var(--green); font-weight:600;}
+
+.official-box{
+  margin-top:24px; background:rgba(0,217,255,.05); border:1px solid var(--line); border-radius:12px; padding:18px 20px;
+  font-size:13px; color:var(--text-dim); line-height:1.9;
+}
+.official-box b{color:var(--text);}
+
+/* ============ ADVISOR ============ */
+.advisor-shell{background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:0; overflow:hidden;}
+.advisor-head{display:flex; align-items:center; gap:14px; padding:20px 24px; border-bottom:1px solid var(--line); background:var(--panel-2);}
+.advisor-avatar{width:42px; height:42px; border-radius:11px; background:var(--cyan-dim); display:flex; align-items:center; justify-content:center; color:var(--cyan); flex-shrink:0;}
+.advisor-head b{font-family:var(--font-display); font-size:15px; display:block;}
+.advisor-head span{font-size:11.5px; color:var(--text-dim);}
+.chat-area{height:380px; overflow-y:auto; padding:22px 24px; display:flex; flex-direction:column; gap:16px;}
+.msg{display:flex; gap:11px; max-width:80%;}
+.msg.user{margin-right:0; margin-left:auto; flex-direction:row-reverse;}
+.msg-avatar{width:30px; height:30px; border-radius:8px; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:13px;}
+.msg.bot .msg-avatar{background:var(--cyan-dim); color:var(--cyan);}
+.msg.user .msg-avatar{background:var(--steel); color:var(--text);}
+.msg-bubble{padding:13px 16px; border-radius:12px; font-size:13.5px; line-height:1.8;}
+.msg.bot .msg-bubble{background:var(--panel-2); border:1px solid var(--line); border-top-right-radius:4px;}
+.msg.user .msg-bubble{background:var(--cyan-dim); border:1px solid rgba(0,217,255,.25); border-top-left-radius:4px;}
+.quick-qs{display:flex; flex-wrap:wrap; gap:8px; padding:0 24px 18px;}
+.qq{
+  font-size:12px; padding:8px 14px; border-radius:20px; border:1px solid var(--line);
+  background:var(--panel-2); color:var(--text-dim); cursor:pointer; transition:.2s;
+}
+.qq:hover{border-color:var(--cyan); color:var(--cyan);}
+.chat-input-row{display:flex; gap:10px; padding:16px 24px; border-top:1px solid var(--line);}
+.chat-input-row input{
+  flex:1; background:var(--void); border:1.5px solid var(--steel); border-radius:10px; padding:12px 16px;
+  color:var(--text); font-family:var(--font-body); font-size:13.5px;
+}
+.chat-input-row input:focus{outline:none; border-color:var(--cyan);}
+.chat-input-row button{
+  background:var(--cyan); color:var(--void); border:none; border-radius:10px; width:44px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center; cursor:pointer; transition:.2s;
+}
+.chat-input-row button:hover{box-shadow:0 0 18px rgba(0,217,255,.4);}
+.typing-dots{display:flex; gap:4px; padding:4px 0;}
+.typing-dots span{width:6px; height:6px; border-radius:50%; background:var(--cyan); animation:typing 1.2s infinite;}
+.typing-dots span:nth-child(2){animation-delay:.2s;}
+.typing-dots span:nth-child(3){animation-delay:.4s;}
+@keyframes typing{0%,100%{opacity:.3; transform:translateY(0);}50%{opacity:1; transform:translateY(-3px);}}
+
+/* ============ FOOTER ============ */
+footer{border-top:1px solid var(--line); padding:36px 0; margin-top:40px;}
+.footer-inner{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;}
+footer .fnote{font-size:12px; color:var(--text-dim); line-height:1.8;}
+footer .fmark{font-family:var(--font-mono); font-size:11px; color:var(--text-dim);}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr; gap:40px;}
+  .hero h1{font-size:36px;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .dash-row{grid-template-columns:1fr;}
+  .report-grid{grid-template-columns:1fr;}
+  .checks-grid{grid-template-columns:1fr;}
+  .nav{display:none;}
+}
+@media (max-width:560px){
+  .stats-grid{grid-template-columns:1fr;}
+  .field-row{grid-template-columns:1fr;}
+  .hero h1{font-size:30px;}
+  .scan-input-row{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 40 40" fill="none">
+          <path d="M20 3L34 9V19C34 28 28 34 20 37C12 34 6 28 6 19V9L20 3Z" stroke="#00D9FF" stroke-width="1.6"/>
+          <path d="M20 3L34 9V19C34 28 28 34 20 37C12 34 6 28 6 19V9L20 3Z" fill="#00D9FF" fill-opacity="0.07"/>
+          <path d="M14 20L18.5 24.5L27 14" stroke="#00D9FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <b>درع العراق الرقمي</b>
+        <span>IRAQ CYBER SHIELD</span>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="#dashboard">لوحة التحكم</a>
+      <a href="#scanner">فاحص الروابط</a>
+      <a href="#report">بلاغ سريع</a>
+      <a href="#advisor">المستشار الذكي</a>
+    </nav>
+    <div class="status-pill"><span class="status-dot"></span> النظام نشط</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div>
+      <div class="eyebrow">منصة وطنية للوعي والحماية السيبرانية</div>
+      <h1>نراقب التهديدات،<br>ونحصّن <span class="accent">المساحة الرقمية</span> العراقية</h1>
+      <p class="lead">منصة تفاعلية توفّر فحصاً فعلياً للروابط المشبوهة، قناة بلاغ مباشرة عن الجرائم الإلكترونية، ومستشاراً ذكياً للحماية الرقمية — مصممة لتناسب واقع المستخدم العراقي.</p>
+      <div class="hero-ctas">
+        <a href="#scanner" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21L16.5 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          فحص رابط الآن
+        </a>
+        <a href="#report" class="btn btn-ghost">تقديم بلاغ</a>
+      </div>
+    </div>
+
+    <!-- signature radar -->
+    <div class="radar-card">
+      <div class="radar-head">
+        <b>خريطة التهديدات اللحظية</b>
+        <span>تمثيل توضيحي</span>
+      </div>
+      <div class="radar-stage">
+        <div class="radar-rings">
+          <svg viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="95" stroke="#1B4965" stroke-width="1" fill="none" opacity=".5"/>
+            <circle cx="100" cy="100" r="65" stroke="#1B4965" stroke-width="1" fill="none" opacity=".5"/>
+            <circle cx="100" cy="100" r="35" stroke="#1B4965" stroke-width="1" fill="none" opacity=".5"/>
+            <line x1="5" y1="100" x2="195" y2="100" stroke="#1B4965" stroke-width="1" opacity=".4"/>
+            <line x1="100" y1="5" x2="100" y2="195" stroke="#1B4965" stroke-width="1" opacity=".4"/>
+          </svg>
+        </div>
+        <div class="radar-sweep-fill"></div>
+        <div class="radar-sweep"></div>
+        <div class="blip" style="top:28%; right:32%;"></div>
+        <div class="blip-label" style="top:28%; right:25%;">بغداد</div>
+        <div class="blip b2" style="top:62%; right:60%;"></div>
+        <div class="blip-label" style="top:62%; right:48%;">البصرة</div>
+        <div class="blip b3" style="top:40%; right:68%;"></div>
+        <div class="blip-label" style="top:40%; right:78%;">أربيل</div>
+        <div class="blip" style="top:70%; right:30%;"></div>
+        <div class="blip-label" style="top:75%; right:22%;">نينوى</div>
+      </div>
+      <div class="radar-foot">
+        <div>محاولات اليوم<b id="radarToday">—</b></div>
+        <div>أعلى تصنيف<b style="color:var(--red)">تصيّد احتيالي</b></div>
+        <div style="text-align:left; direction:ltr;">محافظات<b>18/18</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DASHBOARD ============ -->
+  <section id="dashboard">
+    <div class="section-head">
+      <div class="eyebrow">لوحة التحكم</div>
+      <h2>نظرة عامة على المشهد السيبراني</h2>
+      <p>الأرقام أدناه توضيحية بالكامل وتُستخدم لغرض العرض التجريبي فقط — لا تعكس بيانات رصد حقيقية أو مصدراً رسمياً.</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 2L20 6V12C20 17 16.5 20.5 12 22C7.5 20.5 4 17 4 12V6L12 2Z" stroke="currentColor" stroke-width="2"/></svg></div>
+          <span class="stat-trend trend-up">▲ ١٢٪</span>
+        </div>
+        <div class="stat-num" data-target="2847">٠</div>
+        <div class="stat-label">محاولات تصيّد مرصودة (شهرياً)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 11V7a4 4 0 118 0v4" stroke="currentColor" stroke-width="2"/></svg></div>
+          <span class="stat-trend trend-up">▲ ٨٪</span>
+        </div>
+        <div class="stat-num" data-target="956">٠</div>
+        <div class="stat-label">حسابات مخترقة مبلّغ عنها</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 2v20M2 12h20" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/></svg></div>
+          <span class="stat-trend trend-down">▼ ٤٪</span>
+        </div>
+        <div class="stat-num" data-target="412">٠</div>
+        <div class="stat-label">حالات ابتزاز إلكتروني مسجّلة</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/></svg></div>
+          <span class="stat-trend trend-down">▼ ١٥٪</span>
+        </div>
+        <div class="stat-num" data-target="68">٠</div>
+        <div class="stat-label">متوسط زمن الاستجابة (دقيقة)</div>
+      </div>
+    </div>
+
+    <div class="dash-row">
+      <div class="panel">
+        <div class="panel-head">
+          <h3>الحوادث حسب المحافظة</h3>
+          <span>آخر ٣٠ يوماً · توضيحي</span>
+        </div>
+        <div class="bar-row"><span class="g-name">بغداد</span><div class="bar-track"><div class="bar-fill" data-w="92"></div></div><span class="g-val">٩٢٪</span></div>
+        <div class="bar-row"><span class="g-name">البصرة</span><div class="bar-track"><div class="bar-fill" data-w="68"></div></div><span class="g-val">٦٨٪</span></div>
+        <div class="bar-row"><span class="g-name">أربيل</span><div class="bar-track"><div class="bar-fill" data-w="54"></div></div><span class="g-val">٥٤٪</span></div>
+        <div class="bar-row"><span class="g-name">نينوى</span><div class="bar-track"><div class="bar-fill" data-w="47"></div></div><span class="g-val">٤٧٪</span></div>
+        <div class="bar-row"><span class="g-name">النجف</span><div class="bar-track"><div class="bar-fill" data-w="33"></div></div><span class="g-val">٣٣٪</span></div>
+        <div class="disclaimer-strip">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 9v4M12 17h.01M10.3 3.86L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.86a2 2 0 00-3.4 0z" stroke="currentColor" stroke-width="2"/></svg>
+          <span>هذه النسب تمثيلية لغرض العرض التجريبي ولا تستند إلى بيانات رصد فعلية أو تقرير جهة رسمية.</span>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h3>أكثر أنواع الهجمات شيوعاً</h3>
+          <span>توضيحي</span>
+        </div>
+        <div class="threat-item"><span class="threat-dot" style="background:var(--red)"></span><span class="ti-name">تصيّد عبر واتساب وتيليجرام</span><span class="ti-pct">٣٨٪</span></div>
+        <div class="threat-item"><span class="threat-dot" style="background:var(--amber)"></span><span class="ti-name">ابتزاز إلكتروني (صور/فيديو)</span><span class="ti-pct">٢٢٪</span></div>
+        <div class="threat-item"><span class="threat-dot" style="background:var(--cyan)"></span><span class="ti-name">اختراق حسابات سوشال ميديا</span><span class="ti-pct">١٩٪</span></div>
+        <div class="threat-item"><span class="threat-dot" style="background:var(--steel)"></span><span class="ti-name">احتيال مالي / تحويلات وهمية</span><span class="ti-pct">١٢٪</span></div>
+        <div class="threat-item"><span class="threat-dot" style="background:var(--green)"></span><span class="ti-name">برمجيات خبيثة وروابط مفخخة</span><span class="ti-pct">٩٪</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LINK SCANNER ============ -->
+  <section id="scanner">
+    <div class="section-head">
+      <div class="eyebrow">فاحص الروابط</div>
+      <h2>هل هذا الرابط آمن؟</h2>
+      <p>تحليل فعلي لبنية الرابط نفسه — بدون الاتصال بأي قاعدة بيانات خارجية. يفحص العلامات البنيوية المعروفة في روابط التصيّد والاختراق، ويعرض لك سبب كل نتيجة بشفافية كاملة.</p>
+    </div>
+
+    <div class="scanner-shell">
+      <div class="scan-input-row">
+        <input type="text" id="urlInput" placeholder="https://example.com/login" />
+        <button id="scanBtn" onclick="runScan()">فحص الرابط</button>
+      </div>
+      <div class="scan-hint">جرّب رابطاً حقيقياً أو رابطاً مشبوهاً للاختبار — مثل رابط مختصر أو رابط IP مباشر.</div>
+
+      <div class="scan-result" id="scanResult"></div>
+    </div>
+  </section>
+
+  <!-- ============ REPORT ============ -->
+  <section id="report">
+    <div class="section-head">
+      <div class="eyebrow">بلاغ سريع</div>
+      <h2>أبلغ عن جريمة إلكترونية</h2>
+      <p>هذا نموذج توضيحي لعرض تجربة الإبلاغ. للبلاغات الحقيقية والعاجلة يرجى التوجه مباشرة للجهات الرسمية المذكورة أدناه.</p>
+    </div>
+
+    <div class="report-grid">
+      <div class="report-types">
+        <div class="rtype active" data-type="0">
+          <div class="rtype-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 7l9 6 9-6M3 7v10a2 2 0 002 2h14a2 2 0 002-2V7M3 7a2 2 0 012-2h14a2 2 0 012 2" stroke="currentColor" stroke-width="1.8"/></svg></div>
+          <div><b>ابتزاز إلكتروني</b><span>تهديد بنشر صور أو معلومات</span></div>
+        </div>
+        <div class="rtype" data-type="1">
+          <div class="rtype-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="9" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 118 0v3" stroke="currentColor" stroke-width="1.8"/></svg></div>
+          <div><b>اختراق حساب</b><span>سوشال ميديا أو بريد إلكتروني</span></div>
+        </div>
+        <div class="rtype" data-type="2">
+          <div class="rtype-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M9 12l1.8 1.8L15 9.5" stroke="currentColor" stroke-width="1.8"/></svg></div>
+          <div><b>احتيال مالي</b><span>تحويلات أو عروض وهمية</span></div>
+        </div>
+        <div class="rtype" data-type="3">
+          <div class="rtype-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 9v4M12 17h.01M10.3 3.86L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.86a2 2 0 00-3.4 0z" stroke="currentColor" stroke-width="1.8"/></svg></div>
+          <div><b>محتوى آخر</b><span>تهديد أو جريمة سيبرانية أخرى</span></div>
+        </div>
+      </div>
+
+      <div class="report-form">
+        <div class="anon-toggle">
+          <div class="at-text"><b>تقديم بلاغ مجهول الهوية</b><span>لن يُطلب اسمك أو رقم هاتفك إن كان مفعّلاً</span></div>
+          <label class="switch"><input type="checkbox" id="anonToggle" checked><span class="slider"></span></label>
+        </div>
+
+        <div class="field-row" id="idFields">
+          <div class="field"><label>الاسم (اختياري)</label><input type="text" placeholder="اسمك الكامل"></div>
+          <div class="field"><label>رقم للتواصل (اختياري)</label><input type="text" placeholder="07xxxxxxxxx" style="direction:ltr; text-align:right;"></div>
+        </div>
+
+        <div class="field">
+          <label>المحافظة</label>
+          <select>
+            <option>بغداد</option><option>البصرة</option><option>أربيل</option><option>نينوى</option><option>النجف</option><option>كربلاء</option><option>السليمانية</option><option>محافظة أخرى</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>تفاصيل البلاغ</label>
+          <textarea placeholder="اشرح ما حدث بالتفصيل: متى، كيف، وأي روابط أو حسابات متعلقة بالحادثة..."></textarea>
+        </div>
+
+        <div class="field">
+          <label>رابط أو حساب متعلق بالحادثة (إن وجد)</label>
+          <input type="text" placeholder="https:// أو @username" style="direction:ltr; text-align:right;">
+        </div>
+
+        <div class="submit-row">
+          <button class="btn btn-primary" style="flex:1; justify-content:center;" onclick="submitReport()">إرسال البلاغ</button>
+        </div>
+
+        <div class="report-success" id="reportSuccess">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="color:var(--green); flex-shrink:0;"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M8 12l2.5 2.5L16 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <div>تم استلام بلاغك التوضيحي. الرقم المرجعي: <span class="ref" id="refNum">—</span><br><span style="color:var(--text-dim); font-size:12px;">هذا تأكيد عرض تجريبي فقط ولا يُرسل إلى أي جهة فعلية.</span></div>
+        </div>
+
+        <div class="official-box">
+          <b>للبلاغات الحقيقية والعاجلة:</b> توجّه إلى مديرية مكافحة جرائم المعلوماتية التابعة لوزارة الداخلية العراقية، أو أقرب مركز شرطة. في حالات الابتزاز اعتبر التواصل الفوري مع الجهات الرسمية أولوية، وتجنّب التفاوض المباشر مع الجاني أو دفع أي مبالغ.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ADVISOR ============ -->
+  <section id="advisor">
+    <div class="section-head">
+      <div class="eyebrow">المستشار الذكي</div>
+      <h2>اسأل عن حمايتك الرقمية</h2>
+      <p>إجابات فورية مبنية على إرشادات حماية عامة. هذا عرض تجريبي بردود محضّرة مسبقاً وليس نموذج ذكاء اصطناعي متصل فعلياً.</p>
+    </div>
+
+    <div class="advisor-shell">
+      <div class="advisor-head">
+        <div class="advisor-avatar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2L20 6V12C20 17 16.5 20.5 12 22C7.5 20.5 4 17 4 12V6L12 2Z" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v4M12 15h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+        <div><b>المستشار الرقمي</b><span>متصل · ردود توضيحية</span></div>
+      </div>
+      <div class="chat-area" id="chatArea">
+        <div class="msg bot">
+          <div class="msg-avatar">🛡️</div>
+          <div class="msg-bubble">هلو! أنا مستشارك الرقمي. اختر سؤالاً جاهزاً أو اكتب استفسارك حول الحماية من التصيّد، الابتزاز، أو حماية الحسابات.</div>
+        </div>
+      </div>
+      <div class="quick-qs">
+        <div class="qq" onclick="askQuick(this)">شخص يبتزني بصور، شسوي؟</div>
+        <div class="qq" onclick="askQuick(this)">شلون أحمي حسابي من الاختراق؟</div>
+        <div class="qq" onclick="askQuick(this)">جاني رابط مشبوه بالواتساب</div>
+        <div class="qq" onclick="askQuick(this)">شلون أفعّل التحقق بخطوتين؟</div>
+      </div>
+      <div class="chat-input-row">
+        <input type="text" id="chatInput" placeholder="اكتب سؤالك هنا..." onkeydown="if(event.key==='Enter')sendChat()">
+        <button onclick="sendChat()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="transform:rotate(180deg)"><path d="M22 2L11 13M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div class="fnote">
+      <b style="color:var(--text)">درع العراق الرقمي</b> — مشروع توضيحي لمنصة وعي وحماية سيبرانية.<br>
+      جميع البيانات الإحصائية المعروضة تمثيلية لغرض العرض ولا تعكس مصدراً رسمياً.
+    </div>
+    <div class="fmark">v1.0 · DEMO BUILD · 2026</div>
+  </div>
+</footer>
+
+<script>
+/* ============ COUNTER ANIMATION ============ */
+function animateCounters(){
+  document.querySelectorAll('.stat-num').forEach(el=>{
+    const target = parseInt(el.dataset.target);
+    const arabicDigits = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+    function toArabic(n){ return String(n).split('').map(d=>arabicDigits[d]||d).join(''); }
+    let cur = 0;
+    const dur = 1400;
+    const start = performance.now();
+    function step(t){
+      const p = Math.min((t-start)/dur, 1);
+      const eased = 1 - Math.pow(1-p, 3);
+      cur = Math.floor(eased * target);
+      el.textContent = toArabic(cur);
+      if(p<1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+  document.querySelectorAll('.bar-fill').forEach(el=>{
+    setTimeout(()=>{ el.style.width = el.dataset.w + '%'; }, 150);
+  });
+  // radar today counter
+  const radarToday = document.getElementById('radarToday');
+  let rt = 0;
+  const rTarget = 142;
+  const arabicDigits2 = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  function toArabic2(n){ return String(n).split('').map(d=>arabicDigits2[d]||d).join(''); }
+  const interval = setInterval(()=>{
+    rt += Math.ceil(rTarget/30);
+    if(rt>=rTarget){ rt=rTarget; clearInterval(interval); }
+    radarToday.textContent = toArabic2(rt);
+  }, 40);
+}
+window.addEventListener('load', animateCounters);
+
+/* ============ LINK SCANNER LOGIC ============ */
+const SHORTENERS = ['bit.ly','tinyurl.com','t.co','goo.gl','ow.ly','is.gd','buff.ly','cutt.ly','shorturl.at','rebrand.ly','tiny.cc'];
+const SUSPICIOUS_TLDS = ['.xyz','.tk','.top','.club','.online','.site','.work','.click','.loan','.win','.icu','.cf','.gq','.ml'];
+const PHISH_KEYWORDS = ['verify','secure','update','login','signin','account','confirm','suspended','billing','reset','unlock','support','تفعيل','تحقق','تأكيد','حظر'];
+const BRAND_NAMES = ['facebook','instagram','whatsapp','google','paypal','microsoft','apple','netflix','bank','telegram'];
+
+function analyzeUrl(raw){
+  let checks = [];
+  let score = 0; // higher = more dangerous
+  let urlStr = raw.trim();
+  let hasProtocol = /^https?:\/\//i.test(urlStr);
+  let testUrl = hasProtocol ? urlStr : 'http://' + urlStr;
+  let parsed;
+  try{
+    parsed = new URL(testUrl);
+  }catch(e){
+    return { error: true };
+  }
+  const host = parsed.hostname.toLowerCase();
+  const full = urlStr.toLowerCase();
+
+  // 1. HTTPS check
+  if(!hasProtocol || parsed.protocol === 'http:'){
+    checks.push({status:'warn', title:'لا يستخدم اتصالاً مشفّراً', desc:'الرابط لا يبدأ بـ https:// مما يعني أن البيانات قد تُرسل بدون تشفير.'});
+    score += 15;
+  } else {
+    checks.push({status:'pass', title:'يستخدم HTTPS', desc:'الاتصال بالموقع مشفّر، وهذا مؤشر إيجابي أساسي.'});
+  }
+
+  // 2. IP address instead of domain
+  const ipPattern = /^(\d{1,3}\.){3}\d{1,3}$/;
+  if(ipPattern.test(host)){
+    checks.push({status:'fail', title:'يستخدم عنوان IP مباشر', desc:'المواقع الموثوقة نادراً ما تستخدم عنوان IP مباشر بدل اسم دومين، وهذا أسلوب شائع في الروابط الخبيثة.'});
+    score += 35;
+  } else {
+    checks.push({status:'pass', title:'يستخدم اسم دومين عادي', desc:'لا يعتمد على عنوان IP مباشر، وهذا طبيعي للمواقع المشروعة.'});
+  }
+
+  // 3. Punycode / IDN homograph
+  if(host.includes('xn--')){
+    checks.push({status:'fail', title:'يحتوي على ترميز Punycode', desc:'هذا الترميز يُستخدم غالباً لتقليد أسماء دومينات معروفة بحروف متشابهة بصرياً (Homograph Attack).'});
+    score += 35;
+  } else {
+    checks.push({status:'pass', title:'لا يحتوي على Punycode', desc:'لا توجد علامات على محاولة تقليد دومين آخر بحروف مشابهة.'});
+  }
+
+  // 4. URL shortener
+  const isShortener = SHORTENERS.some(s => host === s || host.endsWith('.'+s));
+  if(isShortener){
+    checks.push({status:'warn', title:'رابط مختصر', desc:'هذا مختصر روابط يخفي الوجهة الحقيقية. تحقق من الوجهة النهائية قبل فتحه.'});
+    score += 20;
+  }
+
+  // 5. Excessive subdomains
+  const subdomainCount = host.split('.').length - 2;
+  if(subdomainCount >= 3){
+    checks.push({status:'warn', title:'عدد كبير من الفواصل الفرعية', desc:'وجود '+(subdomainCount+2)+' أجزاء في الدومين قد يُستخدم لإخفاء الدومين الحقيقي أو تقليد نطاق معروف.'});
+    score += 20;
+  }
+
+  // 6. Suspicious TLD
+  const tldHit = SUSPICIOUS_TLDS.find(t => host.endsWith(t));
+  if(tldHit){
+    checks.push({status:'warn', title:'امتداد دومين شائع بالتصيّد', desc:'الامتداد "'+tldHit+'" يُستخدم بشكل متكرر في حملات التصيّد بسبب كلفته المنخفضة.'});
+    score += 18;
+  }
+
+  // 7. Phishing keywords
+  const kwHits = PHISH_KEYWORDS.filter(k => full.includes(k));
+  if(kwHits.length >= 2){
+    checks.push({status:'warn', title:'كلمات مفتاحية مشبوهة في الرابط', desc:'يحتوي الرابط على كلمات مثل "'+kwHits.slice(0,3).join('، ')+'" تتكرر بكثرة في صفحات التصيّد المقلّدة.'});
+    score += 22;
+  }
+
+  // 8. Brand name impersonation in path/subdomain but not main domain
+  const brandHit = BRAND_NAMES.find(b => full.includes(b));
+  if(brandHit){
+    const mainDomain = host.split('.').slice(-2).join('.');
+    if(!mainDomain.includes(brandHit)){
+      checks.push({status:'fail', title:'احتمال انتحال هوية شركة معروفة', desc:'يظهر اسم "'+brandHit+'" في الرابط لكنه ليس الدومين الرئيسي — أسلوب شائع لتقليد صفحات تسجيل دخول حقيقية.'});
+      score += 30;
+    }
+  }
+
+  // 9. @ symbol trick
+  if(urlStr.includes('@')){
+    checks.push({status:'fail', title:'يحتوي على رمز @ داخل الرابط', desc:'هذا الرمز يُستخدم لخداع المتصفح بإظهار دومين مزيّف بينما تتم إعادة التوجيه الفعلية لدومين آخر.'});
+    score += 30;
+  }
+
+  // 10. Very long URL
+  if(urlStr.length > 90){
+    checks.push({status:'warn', title:'رابط طويل بشكل غير معتاد', desc:'الروابط الطويلة جداً ('+urlStr.length+' حرفاً) قد تُستخدم لإخفاء معاملات أو إعادة توجيه مشبوهة.'});
+    score += 10;
+  }
+
+  score = Math.min(score, 100);
+  return { error:false, host, score, checks, hasProtocol };
+}
+
+function runScan(){
+  const input = document.getElementById('urlInput').value;
+  const resultBox = document.getElementById('scanResult');
+  const btn = document.getElementById('scanBtn');
+  if(!input.trim()){
+    document.getElementById('urlInput').focus();
+    return;
+  }
+  btn.disabled = true;
+  btn.textContent = 'جاري الفحص...';
+  resultBox.classList.remove('show');
+
+  setTimeout(()=>{
+    const r = analyzeUrl(input);
+    btn.disabled = false;
+    btn.textContent = 'فحص الرابط';
+
+    if(r.error){
+      resultBox.innerHTML = `<div class="verdict-bar verdict-danger">
+        <div class="verdict-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 9v4M12 17h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/></svg></div>
+        <div class="verdict-text"><b>تعذّر تحليل الرابط</b><span>تأكد من كتابة رابط صحيح (مثال: example.com أو https://example.com)</span></div>
+      </div>`;
+      resultBox.classList.add('show');
+      return;
+    }
+
+    let verdictClass, verdictTitle, verdictSub, iconSvg;
+    if(r.score < 25){
+      verdictClass = 'verdict-safe'; verdictTitle='لا توجد علامات خطر واضحة';
+      verdictSub = 'البنية الظاهرية للرابط لا تحمل أي مؤشرات تصيّد شائعة';
+      iconSvg = '<path d="M8 12l2.5 2.5L16 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>';
+    } else if(r.score < 55){
+      verdictClass='verdict-caution'; verdictTitle='يحتاج إلى حذر';
+      verdictSub = 'هناك بعض العلامات التي تستدعي التحقق قبل المتابعة';
+      iconSvg = '<path d="M12 9v4M12 17h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>';
+    } else {
+      verdictClass='verdict-danger'; verdictTitle='علامات خطر قوية';
+      verdictSub = 'يُنصح بشدة بعدم فتح هذا الرابط أو إدخال أي بيانات فيه';
+      iconSvg = '<path d="M12 8v5M12 16h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M10.3 3.86L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.86a2 2 0 00-3.4 0z" stroke="currentColor" stroke-width="2"/>';
+    }
+
+    const checksHtml = r.checks.map(c=>{
+      const icon = c.status==='pass' ? '<path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>' :
+                   c.status==='warn' ? '<path d="M12 9v4M12 17h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>' :
+                   '<path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>';
+      return `<div class="check-item ${c.status}">
+        <svg class="ci-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">${icon}</svg>
+        <div class="ci-text"><b>${c.title}</b><span>${c.desc}</span></div>
+      </div>`;
+    }).join('');
+
+    resultBox.innerHTML = `
+      <div class="verdict-bar ${verdictClass}">
+        <div class="verdict-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none">${iconSvg}</svg></div>
+        <div class="verdict-text"><b>${verdictTitle}</b><span>${verdictSub} — الدومين: ${r.host}</span></div>
+        <div class="verdict-score"><b>${r.score}<span style="font-size:14px;">/100</span></b><span>درجة الخطورة</span></div>
+      </div>
+      <div class="checks-grid">${checksHtml}</div>
+      <div class="scan-disclaimer">
+        ⚠️ هذا الفحص يعتمد على تحليل بنية الرابط فقط (الشكل، النطاق، الكلمات المفتاحية) ولا يتصل بأي قاعدة بيانات تهديدات خارجية أو فحص محتوى فعلي للصفحة. نتيجة منخفضة لا تعني ضماناً كاملاً للأمان — استخدم هذا كمؤشر أولي مع الحذر الشخصي دائماً.
+      </div>
+    `;
+    resultBox.classList.add('show');
+  }, 650);
+}
+document.getElementById('urlInput').addEventListener('keydown', e=>{ if(e.key==='Enter') runScan(); });
+
+/* ============ REPORT FORM ============ */
+document.querySelectorAll('.rtype').forEach(el=>{
+  el.addEventListener('click', ()=>{
+    document.querySelectorAll('.rtype').forEach(x=>x.classList.remove('active'));
+    el.classList.add('active');
+  });
+});
+document.getElementById('anonToggle').addEventListener('change', function(){
+  document.getElementById('idFields').style.opacity = this.checked ? '0.4' : '1';
+  document.getElementById('idFields').style.pointerEvents = this.checked ? 'none' : 'auto';
+});
+function submitReport(){
+  const ref = 'IQ-' + Math.floor(100000 + Math.random()*900000);
+  document.getElementById('refNum').textContent = ref;
+  const box = document.getElementById('reportSuccess');
+  box.classList.add('show');
+  box.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+/* ============ ADVISOR CHAT ============ */
+const ADVISOR_KB = [
+  { match: ['ابتز','صور','تهديد بنشر'], reply: 'ما تدفع أي مبلغ وما تتفاوض وياه مباشرة — هذا غالباً يشجعه يطلب أكثر. خذ سكرين شوت لكل المحادثة والحساب، بلّغ فوراً لمديرية مكافحة جرائم المعلوماتية، وإذا الحساب على واتساب أو انستغرام بلّغ عنه من داخل التطبيق نفسه كـ "Threat to share my information". لا تحذف المحادثة قبل التوثيق.' },
+  { match: ['اختراق', 'حسابي', 'هكر'], reply: 'أول خطوة: غيّر كلمة المرور فوراً من جهاز ثاني موثوق، وفعّل التحقق بخطوتين (2FA) إذا متوفر. راجع "الجلسات النشطة" بإعدادات الحساب واطرد أي جلسة غريبة. إذا الحساب صار يرسل رسائل بدون علمك، بلّغ جهات اتصالك بسرعة إنه مخترق.' },
+  { match: ['رابط', 'واتساب', 'مشبوه', 'تيليجرام'], reply: 'لا تفتحه مباشرة. استخدم قسم "فاحص الروابط" بالأعلى للتحقق من بنيته — خصوصاً إذا كان مختصر أو يحتوي كلمات مثل "تفعيل" أو "حظر الحساب". القاعدة العامة: أي رسالة تطلب منك "إجراء فوري" أو تهديد بإغلاق حساب هي علامة خطر كلاسيكية بالتصيّد.' },
+  { match: ['تحقق بخطوتين', '2fa', 'خطوتين'], reply: 'بمعظم التطبيقات تروح لـ: الإعدادات ← الأمان ← التحقق بخطوتين. يفضّل استخدام تطبيق مصادقة (مثل Google Authenticator) بدل الرسائل النصية لأنه أصعب اعتراضه. خزّن أكواد النسخ الاحتياطي بمكان آمن غير الموبايل.' },
+];
+function getReply(text){
+  const lower = text.toLowerCase();
+  for(const item of ADVISOR_KB){
+    if(item.match.some(m => text.includes(m) || lower.includes(m))) return item.reply;
+  }
+  return 'هذا سؤال جيد. بشكل عام: لا تشارك أكواد التحقق مع أي شخص، تحقق من الروابط قبل الضغط عليها عبر قسم الفاحص بالأعلى، وفي أي حالة طوارئ تواصل مع مديرية مكافحة جرائم المعلوماتية مباشرة. هذا رد توضيحي محضّر مسبقاً — للأسئلة الدقيقة استشر جهة مختصة.';
+}
+function appendMsg(text, who){
+  const area = document.getElementById('chatArea');
+  const div = document.createElement('div');
+  div.className = 'msg ' + who;
+  div.innerHTML = `<div class="msg-avatar">${who==='bot'?'🛡️':'👤'}</div><div class="msg-bubble">${text}</div>`;
+  area.appendChild(div);
+  area.scrollTop = area.scrollHeight;
+  return div;
+}
+function showTyping(){
+  const area = document.getElementById('chatArea');
+  const div = document.createElement('div');
+  div.className = 'msg bot'; div.id='typingMsg';
+  div.innerHTML = `<div class="msg-avatar">🛡️</div><div class="msg-bubble"><div class="typing-dots"><span></span><span></span><span></span></div></div>`;
+  area.appendChild(div);
+  area.scrollTop = area.scrollHeight;
+}
+function sendChat(){
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if(!text) return;
+  appendMsg(text, 'user');
+  input.value = '';
+  showTyping();
+  setTimeout(()=>{
+    document.getElementById('typingMsg')?.remove();
+    appendMsg(getReply(text), 'bot');
+  }, 900);
+}
+function askQuick(el){
+  const text = el.textContent;
+  appendMsg(text, 'user');
+  showTyping();
+  setTimeout(()=>{
+    document.getElementById('typingMsg')?.remove();
+    appendMsg(getReply(text), 'bot');
+  }, 900);
+}
+</script>
+</body>
+</html>
